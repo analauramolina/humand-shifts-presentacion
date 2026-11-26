@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Humand Shifts · Caso de Product Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#151B3D;overflow:hidden;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.stage{position:absolute;inset:0 0 56px 0;display:flex;align-items:center;justify-content:center}
+.deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.deck section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none}
+.deck section.on{display:flex}
+:where(.deck section *){margin:0;padding:0}
+:where(.deck ul,.deck ol){padding-left:1.2em}
+:where(.deck img){display:block}
+.xicon{display:inline-block;flex:none}
+.xicon svg{width:100%;height:100%;display:block}
+.bar{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;color:#E6ECFC;font-size:15px}
+.bar button{background:#26306A;color:#E6ECFC;border:0;border-radius:8px;height:36px;min-width:44px;padding:0 14px;font:inherit;font-size:15px;cursor:pointer}
+.bar button:hover{background:#3D5FD6}
+.bar .n{min-width:70px;text-align:center}
+@media print{
+  html,body{overflow:visible;background:#fff}.bar{display:none}.stage{position:static;display:block}
+  .deck{transform:none!important;box-shadow:none;width:auto;height:auto}
+  .deck section{display:flex!important;position:relative;page-break-after:always}
+  @page{size:1920px 1080px;margin:0}
+}
+:root {
+  --navy: #1E2B6B;
+  --blue: #3D5FD6;
+  --blue-soft: #5B83E9;
+  --sky: #E6ECFC;
+  --paper: #F8F9FD;
+  --paper2: #EEF2FC;
+  --line: #D3DCF5;
+  --muted: #4B5372;
+}
+body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #1E2B6B; }
+section { background: #F8F9FD; color: #1E2B6B; padding: 128px 128px 160px; display: flex; flex-direction: column; }
+section.alt { background: #EEF2FC; }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #3D5FD6; margin-bottom: 16px; }
+h1 { font-size: 88px; font-weight: 800; line-height: 1.08; letter-spacing: -2px; color: #1E2B6B; }
+h2 { font-size: 56px; font-weight: 800; line-height: 1.1; letter-spacing: -1px; color: #1E2B6B; margin-bottom: 40px; }
+.lead { font-size: 32px; line-height: 1.45; color: #4B5372; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; align-items: center; }
+.foot img { width: 120px; height: 30px; object-fit: contain; }
+.foot p { font-size: 24px; color: #4B5372; }
+
+/* cover */
+.cover-logo { width: 320px; height: 80px; object-fit: contain; }
+.cover-band { position: absolute; left: 0; top: 0; width: 24px; height: 1080px; background: linear-gradient(180deg, #5B83E9, #1E2B6B); }
+.cover-rule { width: 160px; height: 8px; background: #5B83E9; border-radius: 4px; margin: 48px 0 40px; }
+
+/* benchmark */
+.bm { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; }
+.bm .item { display: flex; gap: 20px; align-items: flex-start; }
+.bm .dot { width: 14px; height: 14px; border-radius: 7px; background: #3D5FD6; margin-top: 14px; flex: none; }
+.bm .t { font-size: 28px; line-height: 1.4; color: #1E2B6B; }
+.linkbox { margin-top: 48px; background: #E6ECFC; border: 2px solid #D3DCF5; border-radius: 16px; padding: 20px 28px; display: flex; gap: 16px; align-items: center; align-self: flex-start; }
+.linkbox x-icon { width: 32px; height: 32px; color: #3D5FD6; }
+.linkbox p { font-size: 26px; color: #1E2B6B; }
+.linkbox a { color: #3D5FD6; font-weight: 700; }
+
+/* producto */
+.cards { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; }
+.card { background: #FFFFFF; border: 2px solid #D3DCF5; border-top: 6px solid #5B83E9; border-radius: 14px; padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { font-size: 28px; font-weight: 800; line-height: 1.2; color: #1E2B6B; }
+.card .t { font-size: 24px; line-height: 1.4; color: #4B5372; }
+
+/* benchmark: tabla de competidores */
+.bt { display: flex; flex-direction: column; }
+.bt-head { display: grid; grid-template-columns: 520px 1fr; gap: 40px; background: #1E2B6B; border-radius: 12px 12px 0 0; padding: 12px 28px; }
+.bt-head p { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F8F9FD; }
+.bt-row { display: grid; grid-template-columns: 520px 1fr; gap: 40px; align-items: center; background: #FFFFFF; border: 2px solid #D3DCF5; border-top: none; padding: 12px 28px; }
+.bt-name { display: flex; flex-direction: column; gap: 6px; }
+.bt-sw { font-size: 28px; font-weight: 800; line-height: 1.2; color: #1E2B6B; }
+.bt-note { font-size: 24px; line-height: 1.25; color: #4B5372; }
+.flags { display: flex; gap: 10px; }
+.flags svg { width: 42px; height: 28px; border-radius: 3px; }
+.bt-list { font-size: 24px; line-height: 1.3; color: #4B5372; padding-left: 28px; }
+.bt-list li { margin: 2px 0; }
+
+/* roadmap 2027: fondo fijo e iniciativas con posición absoluta e independiente */
+.rmh { position: absolute; left: 128px; top: 252px; width: 1664px; height: 52px; box-sizing: border-box; display: grid; grid-template-columns: 250px repeat(12, 1fr); align-items: center; background: #1E2B6B; border-radius: 12px 12px 0 0; padding: 0 16px; }
+.rmh p { font-size: 24px; font-weight: 700; color: #F8F9FD; text-align: center; }
+.rmh p:first-child { text-align: left; }
+.rmr { position: absolute; left: 128px; width: 1664px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #D3DCF5; border-top: none; padding: 0 16px; display: flex; align-items: center; }
+.rmr-alt { background: #EEF2FC; }
+.rmr-label { width: 240px; font-size: 26px; font-weight: 800; line-height: 1.2; color: #1E2B6B; }
+.ini { position: absolute; box-sizing: border-box; margin: 0; display: flex; align-items: center; justify-content: center; font-size: 21px; line-height: 1.2; color: #1E2B6B; background: #E6ECFC; border: 2px solid #5B83E9; border-radius: 12px; padding: 6px 12px; text-align: center; }
+.rm-year { position: absolute; right: 128px; top: 150px; width: 300px; font-size: 32px; font-weight: 800; color: #3D5FD6; text-align: right; }
+.rm-sep { position: absolute; left: 128px; width: 1664px; height: 34px; box-sizing: border-box; background: #1E2B6B; border-radius: 12px; }
+.rm-star { position: absolute; width: 26px; height: 24px; object-fit: contain; }
+.rm-star-blue { position: absolute; width: 33px; height: 33px; object-fit: contain; }
+
+/* visión: texto + notebook */
+.vz { display: grid; grid-template-columns: 640px 1fr; gap: 64px; align-items: center; flex: 1; }
+.vz-text { display: flex; flex-direction: column; align-self: flex-start; }
+.vz-block { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.vz-block h3 { font-size: 32px; font-weight: 800; line-height: 1.2; color: #3D5FD6; }
+.vz-t { font-size: 26px; line-height: 1.45; color: #4B5372; }
+.laptop { display: flex; flex-direction: column; align-items: center; }
+.lt-screen { width: 880px; background: #1E2B6B; border-radius: 22px 22px 0 0; padding: 20px 20px 24px; }
+.lt-ui { height: 520px; background: #FFFFFF; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.lt-ui x-icon { width: 56px; height: 56px; color: #5B83E9; }
+.lt-ui p { font-size: 26px; color: #4B5372; }
+.lt-base { width: 960px; height: 26px; background: #D3DCF5; border-radius: 0 0 22px 22px; display: flex; justify-content: center; }
+.lt-notch { width: 160px; height: 10px; background: #B9C6EE; border-radius: 0 0 10px 10px; }
+
+/* parte 2 */
+.psi { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.psi-col { background: #FFFFFF; border: 2px solid #D3DCF5; border-top: 6px solid #5B83E9; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.psi-n { font-size: 24px; font-weight: 800; color: #5B83E9; letter-spacing: 2px; }
+.psi-col h3 { font-size: 36px; font-weight: 800; color: #1E2B6B; }
+.psi-col .t { font-size: 26px; line-height: 1.45; color: #4B5372; }
+.steps { font-size: 26px; line-height: 1.45; color: #4B5372; padding-left: 36px; display: flex; flex-direction: column; gap: 18px; }
+.anim { margin-top: 40px; flex: 1; border: 3px dashed #B9C6EE; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.anim x-icon { width: 56px; height: 56px; color: #5B83E9; }
+.anim p { font-size: 28px; color: #4B5372; }
+.mr-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.mr-head { display: grid; grid-template-columns: 1fr 160px; background: #1E2B6B; border-radius: 12px 12px 0 0; padding: 12px 20px; }
+.mr-head p { font-size: 22px; font-weight: 700; color: #F8F9FD; }
+.mr-head p:last-child { text-align: center; }
+.mr-row { display: grid; grid-template-columns: 1fr 160px; align-items: center; background: #FFFFFF; border: 2px solid #D3DCF5; border-top: none; padding: 10px 20px; }
+.mr-row p { font-size: 22px; line-height: 1.3; color: #1E2B6B; }
+.mr-out .mr-head { background: #4B5372; }
+.mr-out .mr-row { background: #EEF2FC; }
+.pill { justify-self: center; font-size: 18px !important; font-weight: 800; letter-spacing: 1px; border-radius: 999px; padding: 4px 16px; }
+.p-alto { background: #1E2B6B; color: #F8F9FD !important; }
+.p-medio { background: #5B83E9; color: #FFFFFF !important; }
+.p-bajo { background: #E6ECFC; color: #1E2B6B; border: 2px solid #B9C6EE; }
+.p-fija { background: #FFFFFF; color: #1E2B6B; border: 2px solid #1E2B6B; }
+.mr-sub { background: #E6ECFC; padding: 8px 20px; }
+.mr .mr-sub p { font-size: 20px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #3D5FD6; }
+.note { position: absolute; left: 128px; bottom: 120px; width: 1664px; font-size: 22px; color: #4B5372; }
+.ph { position: absolute; top: 272px; height: 60px; box-sizing: border-box; background: #B9C6EE; clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%, 12px 50%); display: flex; align-items: center; padding-left: 36px; }
+.ph p { font-size: 26px; font-weight: 800; color: #1E2B6B; }
+.ph-mvp { background: #1E2B6B; }
+.ph-mvp p { color: #F8F9FD; }
+.ini-mvp { background: #FFFFFF; border-width: 3px; font-weight: 700; }
+.mg { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #3D5FD6; margin-bottom: 16px; }
+.cards.c3 { grid-template-columns: 1fr 1fr 1fr; }
+
+</style></head><body>
+<div class="stage"><div class="deck" id="deck">
+<section id="cover" style="justify-content:center">
+<div class="cover-band"></div>
+<img class="cover-logo" src="img/e610b30f198660f12704914fbd351731.png" alt="Logo de Humand">
+<div class="cover-rule"></div>
+<h1>Shifts:</h1>
+<p class="lead" style="margin-top:32px;width:1300px;transform:translate(0, 96px)">Product Management Interview Case</p>
+<p id="a22cfac1" style="box-sizing:border-box;position:absolute;left:128px;width:1053.24px;height:68.77px;font-family:'Plus Jakarta Sans', Arial, sans-serif;font-size:56px;font-weight:800;font-style:normal;line-height:1.1;letter-spacing:-1px;text-transform:none;transform:translateY(-50%);top:calc(50% + 142.63px)">benchmark, producto actual y visión</p>
+</section>
+
+<section id="benchmark">
+<p class="eyebrow">Investigación</p>
+<h2 style="margin-bottom:28px">Benchmark</h2>
+<div class="bt">
+<div class="bt-head"><p></p><p>Destacado</p></div>
+<div class="bt-row"><div class="bt-name"><p class="bt-sw">Factorial</p><div class="flags"><svg aria-label="Bandera de la Unión Europea" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#003399"/><circle cx="15.00" cy="4.00" r="0.9" fill="#FFCC00"/><circle cx="18.00" cy="4.80" r="0.9" fill="#FFCC00"/><circle cx="20.20" cy="7.00" r="0.9" fill="#FFCC00"/><circle cx="21.00" cy="10.00" r="0.9" fill="#FFCC00"/><circle cx="20.20" cy="13.00" r="0.9" fill="#FFCC00"/><circle cx="18.00" cy="15.20" r="0.9" fill="#FFCC00"/><circle cx="15.00" cy="16.00" r="0.9" fill="#FFCC00"/><circle cx="12.00" cy="15.20" r="0.9" fill="#FFCC00"/><circle cx="9.80" cy="13.00" r="0.9" fill="#FFCC00"/><circle cx="9.00" cy="10.00" r="0.9" fill="#FFCC00"/><circle cx="9.80" cy="7.00" r="0.9" fill="#FFCC00"/><circle cx="12.00" cy="4.80" r="0.9" fill="#FFCC00"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg></div></div><ul data-gap="2" style="box-sizing:border-box; flex:0 1 auto; min-width:min-content; margin:2px 0 2px 0; padding:0 0 0 28px; font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:24px; line-height:1.3" class="bt-list">
+        <li>Permite registrar 'Vistas de cobertura' como reglas de demanda de personal</li>
+        <li>De cada colaborador registra rol laboral, competencias y capacidad semanal en horas</li>
+        <li>Ofrece programación de turnos automática</li>
+      </ul></div>
+<div class="bt-row"><div class="bt-name"><p class="bt-sw">GeoVictoria</p><div class="flags"><svg aria-label="Bandera de Chile" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#D52B1E"/><rect width="30" height="10" fill="#FFFFFF"/><rect width="10" height="10" fill="#0039A6"/><path fill="#FFFFFF" d="M5.00 2.00 L5.71 4.03 L7.85 4.07 L6.14 5.37 L6.76 7.43 L5.00 6.20 L3.24 7.43 L3.86 5.37 L2.15 4.07 L4.29 4.03 Z"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg><svg aria-label="Bandera de Perú" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#D91023"/><rect x="10" width="10" height="20" fill="#FFFFFF"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg><svg aria-label="Bandera de Colombia" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#CE1126"/><rect width="30" height="15" fill="#003893"/><rect width="30" height="10" fill="#FCD116"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg><svg aria-label="Bandera de México" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#CE1126"/><rect width="20" height="20" fill="#FFFFFF"/><rect width="10" height="20" fill="#006847"/><circle cx="15" cy="10" r="2.4" fill="#8C5A2B"/><path d="M12.6 11.2 Q15 13.6 17.4 11.2" fill="none" stroke="#006847" stroke-width="0.7"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg><svg aria-label="Bandera de Brasil" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#009C3B"/><polygon points="15,2.2 27.5,10 15,17.8 2.5,10" fill="#FFDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.5 9.1 Q15 7.9 19.5 10.9" fill="none" stroke="#FFFFFF" stroke-width="0.8"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg></div></div><ul data-gap="2" style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; margin:2px 0 2px 0; padding:0 0 0 28px; font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:24px; line-height:1.3" class="bt-list">
+        <li>UX similar a Humand</li>
+        <li>Valida leyes y regulaciones locales</li>
+      </ul></div>
+<div class="bt-row"><div class="bt-name"><p class="bt-sw">Buk</p><div class="flags"><svg aria-label="Bandera de Chile" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#D52B1E"/><rect width="30" height="10" fill="#FFFFFF"/><rect width="10" height="10" fill="#0039A6"/><path fill="#FFFFFF" d="M5.00 2.00 L5.71 4.03 L7.85 4.07 L6.14 5.37 L6.76 7.43 L5.00 6.20 L3.24 7.43 L3.86 5.37 L2.15 4.07 L4.29 4.03 Z"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg><svg aria-label="Bandera de Perú" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#D91023"/><rect x="10" width="10" height="20" fill="#FFFFFF"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg><svg aria-label="Bandera de Colombia" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#CE1126"/><rect width="30" height="15" fill="#003893"/><rect width="30" height="10" fill="#FCD116"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg><svg aria-label="Bandera de México" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#CE1126"/><rect width="20" height="20" fill="#FFFFFF"/><rect width="10" height="20" fill="#006847"/><circle cx="15" cy="10" r="2.4" fill="#8C5A2B"/><path d="M12.6 11.2 Q15 13.6 17.4 11.2" fill="none" stroke="#006847" stroke-width="0.7"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg></div></div><ul data-gap="2" style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; margin:2px 0 2px 0; padding:0 0 0 28px; font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:24px; line-height:1.3" class="bt-list">
+        <li>Alcance del producto similar a Humand</li>
+      </ul></div>
+<div class="bt-row"><div class="bt-name"><p class="bt-sw">Sólides</p><div class="flags"><svg aria-label="Bandera de Brasil" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#009C3B"/><polygon points="15,2.2 27.5,10 15,17.8 2.5,10" fill="#FFDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.5 9.1 Q15 7.9 19.5 10.9" fill="none" stroke="#FFFFFF" stroke-width="0.8"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg></div></div><ul data-gap="2" style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; margin:2px 0 2px 0; padding:0 0 0 28px; font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:24px; line-height:1.3" class="bt-list">
+        <li>Compleja UX y excesivas configuraciones</li>
+      </ul></div>
+<div class="bt-row"><div class="bt-name"><p class="bt-sw">Deputy</p><p class="bt-note">Integrado con HiBob</p><div class="flags"><svg aria-label="Bandera de Australia" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#012169"/><g transform="scale(0.5)"><rect width="30" height="20" fill="#012169"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#FFFFFF" stroke-width="4"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#C8102E" stroke-width="1.3"/><rect x="12" width="6" height="20" fill="#FFFFFF"/><rect y="7" width="30" height="6" fill="#FFFFFF"/><rect x="13" width="4" height="20" fill="#C8102E"/><rect y="8" width="30" height="4" fill="#C8102E"/></g><path fill="#FFFFFF" d="M7.50 12.40 L8.11 14.16 L9.97 14.20 L8.49 15.32 L9.03 17.10 L7.50 16.04 L5.97 17.10 L6.51 15.32 L5.03 14.20 L6.89 14.16 Z"/><path fill="#FFFFFF" d="M22.50 2.90 L22.76 3.64 L23.55 3.66 L22.92 4.14 L23.15 4.89 L22.50 4.44 L21.85 4.89 L22.08 4.14 L21.45 3.66 L22.24 3.64 Z"/><path fill="#FFFFFF" d="M19.00 8.40 L19.26 9.14 L20.05 9.16 L19.42 9.64 L19.65 10.39 L19.00 9.94 L18.35 10.39 L18.58 9.64 L17.95 9.16 L18.74 9.14 Z"/><path fill="#FFFFFF" d="M26.00 7.40 L26.26 8.14 L27.05 8.16 L26.42 8.64 L26.65 9.39 L26.00 8.94 L25.35 9.39 L25.58 8.64 L24.95 8.16 L25.74 8.14 Z"/><path fill="#FFFFFF" d="M22.50 15.40 L22.76 16.14 L23.55 16.16 L22.92 16.64 L23.15 17.39 L22.50 16.94 L21.85 17.39 L22.08 16.64 L21.45 16.16 L22.24 16.14 Z"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg><svg aria-label="Bandera de Estados Unidos" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#FFFFFF"/><rect y="0.000" width="30" height="1.538" fill="#B22234"/><rect y="3.077" width="30" height="1.538" fill="#B22234"/><rect y="6.154" width="30" height="1.538" fill="#B22234"/><rect y="9.231" width="30" height="1.538" fill="#B22234"/><rect y="12.308" width="30" height="1.538" fill="#B22234"/><rect y="15.385" width="30" height="1.538" fill="#B22234"/><rect y="18.462" width="30" height="1.538" fill="#B22234"/><rect width="12" height="10.769" fill="#3C3B6E"/><circle cx="1.5" cy="1.4" r="0.45" fill="#FFFFFF"/><circle cx="3.8" cy="1.4" r="0.45" fill="#FFFFFF"/><circle cx="6.0" cy="1.4" r="0.45" fill="#FFFFFF"/><circle cx="8.2" cy="1.4" r="0.45" fill="#FFFFFF"/><circle cx="10.5" cy="1.4" r="0.45" fill="#FFFFFF"/><circle cx="1.5" cy="4.0" r="0.45" fill="#FFFFFF"/><circle cx="3.8" cy="4.0" r="0.45" fill="#FFFFFF"/><circle cx="6.0" cy="4.0" r="0.45" fill="#FFFFFF"/><circle cx="8.2" cy="4.0" r="0.45" fill="#FFFFFF"/><circle cx="10.5" cy="4.0" r="0.45" fill="#FFFFFF"/><circle cx="1.5" cy="6.6" r="0.45" fill="#FFFFFF"/><circle cx="3.8" cy="6.6" r="0.45" fill="#FFFFFF"/><circle cx="6.0" cy="6.6" r="0.45" fill="#FFFFFF"/><circle cx="8.2" cy="6.6" r="0.45" fill="#FFFFFF"/><circle cx="10.5" cy="6.6" r="0.45" fill="#FFFFFF"/><circle cx="1.5" cy="9.2" r="0.45" fill="#FFFFFF"/><circle cx="3.8" cy="9.2" r="0.45" fill="#FFFFFF"/><circle cx="6.0" cy="9.2" r="0.45" fill="#FFFFFF"/><circle cx="8.2" cy="9.2" r="0.45" fill="#FFFFFF"/><circle cx="10.5" cy="9.2" r="0.45" fill="#FFFFFF"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg><svg aria-label="Bandera de Reino Unido" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#012169"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#FFFFFF" stroke-width="4"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#C8102E" stroke-width="1.3"/><rect x="12" width="6" height="20" fill="#FFFFFF"/><rect y="7" width="30" height="6" fill="#FFFFFF"/><rect x="13" width="4" height="20" fill="#C8102E"/><rect y="8" width="30" height="4" fill="#C8102E"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg></div></div><ul data-gap="2" style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; margin:2px 0 2px 0; padding:0 0 0 28px; font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:24px; line-height:1.3" class="bt-list">
+        <li>Gestión de demanda requerida o cobertura</li>
+        <li>Foco en métricas de rentabilidad</li>
+        <li>Visualización de costos diarios (payroll) según programación de turnos asignada</li>
+        <li>Usa como input información de POS y programa turnos según ventas.</li>
+      </ul></div>
+<div class="bt-row"><div class="bt-name"><p class="bt-sw">Quinyx</p><div class="flags"><svg aria-label="Bandera de Suecia" width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1.4)"><rect width="30" height="20" fill="#006AA7"/><rect x="9" width="3.5" height="20" fill="#FECC00"/><rect y="8.25" width="30" height="3.5" fill="#FECC00"/><rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="#1E2B6B" stroke-opacity="0.18" stroke-width="0.5"/></g></svg></div></div><ul data-gap="2" style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; margin:2px 0 2px 0; padding:0 0 0 28px; font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:24px; line-height:1.3" class="bt-list">
+        <li>Asignación automática de turnos a personas</li>
+      </ul></div>
+</div>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>Benchmark completo en Figma: <a href="https://www.figma.com/board/ttTBtNlakmcdnEIzyzFoP0/Benchmark---Humand?node-id=0-1&amp;t=c54cWKEq9VQUCcVZ-1"><b>aqui</b></a></p><p>02</p></div>
+</section>
+
+<section id="producto">
+<p class="eyebrow">Diagnóstico</p>
+<h2 style="margin-bottom:32px">Producto actual</h2>
+<div class="cards">
+<div class="card" style="transform:translate(0, 114px)"><h3>Flexibilidad de programación</h3><p class="t">Cada empresa programa turnos diarios según su operatoria.</p></div>
+<div class="card" style="transform:translate(0, 114px)"><h3>Plantillas reutilizables</h3><p class="t">El modulo permite configuración de ciclos (5x2, 6x1, etc.) que se repiten de forma automática y ahorran tiempo al asignar.&nbsp;</p></div>
+<div class="card" style="transform:translate(0, 114px)"><h3>Visibilidad por sede y filtros</h3><p class="t">Los líderes consultan los horarios de cada sede en vistas semanales y mensuales.</p></div>
+<div class="card" style="transform:translate(0, 114px)"><h3>Detección de conflictos</h3><p class="t">El módulo detecta conflictos bloqueantes (turnos solapados) y advertencias (ausencias, vacaciones)</p></div>
+<div class="card" style="transform:translate(0, 114px)"><h3>Copiar y pegar</h3><p class="t">Los turnos se replican entre colaboradores y entre fechas con pocas acciones.</p></div>
+<div class="card" style="transform:translate(0, 114px)"><h3>Asignación masiva</h3><p class="t">Un turno o una plantilla se asignan a varias personas y días en una sola acción.</p></div>
+<div class="card" style="transform:translate(0, 114px)"><h3>Turnos nocturnos</h3><p class="t">El sistema admite turnos nocturnos y permite configurar su asignación</p></div>
+<div class="card" style="background:#d3dcf5;transform:translate(0, 114px)"><h3>El colaborador usa la app</h3><p class="t">Cada persona consulta sus turnos en la misma app que usa para comunicarse y fichar.</p></div>
+</div>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>03</p></div>
+<p id="59c4dccf" style="box-sizing:border-box; position:absolute; top:286.66px; left:128px; width:975.04px; font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:32px; font-weight:400; font-style:normal; line-height:1.45; letter-spacing:0; text-transform:none">Una sola app para planificar, comunicar y registrar asistencia<br></p>
+</section>
+
+<section id="roadmap">
+<p class="eyebrow">Visión a un año</p>
+<h2>Roadmap</h2>
+<p class="rm-year" style="right:auto;left:1492px">2027</p>
+<div class="rmh"><p>Impacto</p><p>Ene</p><p>Feb</p><p>Mar</p><p>Abr</p><p>May</p><p>Jun</p><p>Jul</p><p>Ago</p><p>Sep</p><p>Oct</p><p>Nov</p><p>Dic</p></div>
+<div class="rmr" style="top:304px;height:160px"><p class="rmr-label">Experiencia</p></div>
+<div class="rmr rmr-alt" style="top:464px;height:234px"><p class="rmr-label">Crecimiento</p></div>
+<div class="rmr" style="top:698px;height:86px"><p class="rmr-label">Continuidad del negocio</p></div>
+<div class="rm-sep" style="top:784px"></div>
+<div class="rmr rmr-alt" style="top:818px;height:160px"><p class="rmr-label">Fuera de alcance</p></div>
+<p class="ini" id="ini2" style="left:398px;top:377px;width:235px;height:82px;font-size:17px">Atajo de turnos frecuentes en asignación</p>
+<p class="ini" id="ini3" style="left:848px;top:380px;width:153px;height:82px;font-size:17px">Arrastrar y soltar para asignar turnos</p>
+<p class="ini" id="ini1" style="left:989px;top:380px;width:151px;height:82px;font-size:17px">Visualizar totales de asignación</p>
+<p class="ini" id="ini6" style="left:400px;top:477px;width:233px;height:82px">Carga de roles laborales</p>
+<p class="ini" id="ini5" style="left:508px;top:551px;width:366px;height:82px">Carga de la demanda o cobertura requerida</p>
+<p class="ini" id="ini8" style="left:1112px;top:626px;width:440px;height:82px">Asignación automática de turnos</p>
+<p class="ini" id="ini7" style="left:1554px;top:626px;width:214px;height:82px">Cálculo de costos (POC)</p>
+<p class="ini" id="ini9" style="left:751px;top:708px;width:842px;height:72px">Cumplimiento de leyes y regulaciones (BR, MEX, AR)</p>
+<p class="ini" id="ini10" style="left:398px;top:828px;width:453px;height:70px">Intercambio de turnos entre colaboradores</p>
+<p class="ini" id="ini11" style="left:859px;top:828px;width:453px;height:70px">Auto-asignación de turnos</p>
+<p class="ini" id="ini12" style="left:398px;top:902px;width:453px;height:70px">Carga de competencias laborales</p>
+<p class="ini" id="ini13" style="left:859px;top:902px;width:453px;height:70px">Asignación de turnos según ventas (rentabilidad)</p>
+<img class="rm-star" src="img/0d9b652ceca7daaa56a32f93f7d6bca0.png" alt="Prioridad" id="af5c4b2b" style="left:1077px;top:354px">
+<img class="rm-star" src="img/0d9b652ceca7daaa56a32f93f7d6bca0.png" alt="Prioridad" id="6ac3b318" style="left:942px;top:354px">
+<img class="rm-star" src="img/0d9b652ceca7daaa56a32f93f7d6bca0.png" alt="Prioridad" id="b379d7a1" style="left:798px;top:572px">
+<img class="rm-star" src="img/0d9b652ceca7daaa56a32f93f7d6bca0.png" alt="Prioridad" id="191c693a" style="left:1518px;top:646px">
+<img class="rm-star" src="img/0d9b652ceca7daaa56a32f93f7d6bca0.png" alt="Prioridad" id="0f51b947" style="left:1435px;top:729px">
+<img class="rm-star-blue" src="img/6280114863fc43c695f38f506e5542dc.png" alt="Estrella" id="0fdb897a" style="top:405px;left:815px">
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>04</p></div>
+</section>
+
+<section id="cobertura">
+<div class="vz">
+<div class="vz-text">
+<p class="eyebrow">Visión a un año</p>
+<h2>Carga de cobertura requerida</h2>
+<div class="vz-block"><h3>Situación actual</h3><ul style="box-sizing:border-box; width:441px; flex:0 0 auto; font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:26px; line-height:1.45; margin:0" class="vz-t">
+          <li>Lo que el producto no resuelve, lo resuelve quien planifica en Excel o por chat.</li>
+          <li>Las reglas de demanda de colaboradores sólo existen en la mente de quien planifica. Por ejemplo: necesito 1 cajero por turno, 2 mozos en el turno mañana, y 3 mozos en el turno tarde.</li>
+          <li>Sin cobertura requerida no hay auto-asignación&nbsp;</li>
+        </ul></div>
+<div class="vz-block"><h3 style="transform:translate(779px, -700px)">¿Qué buscamos?</h3><p class="vz-t" style="width:740px;box-sizing:border-box;transform:translate(794px, -691px)">Quien planifica turnos configura reglas personalizadas de demanda que deben cumplirse. Estas reglas pueden variar según estacionalidad u horas pico</p></div>
+</div>
+<div class="laptop">
+<div class="lt-screen" style="transform:translate(56px, 139px)"><div class="lt-ui"><span class="xicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></span><p>[UI del prototipo]</p></div></div>
+<div class="lt-base" style="transform:translate(56px, 139px)"><div class="lt-notch"></div></div>
+</div>
+</div>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>05</p></div>
+<img src="img/c5c05a6003b86fe244993b4ead1af93a.png" alt="image.png" id="f9076759" style="position:absolute;width:271.49px;height:588.91px;transform:translateX(-50%);bottom:148px;left:calc(50% - 251.96px)">
+</section>
+
+<section id="regulaciones">
+<div class="vz">
+<div class="vz-text">
+<p class="eyebrow">Visión a un año</p>
+<h2>Cumplimiento de leyes y regulaciones</h2>
+<div class="vz-block"><h3>Situación actual</h3><ul style="flex:0 0 auto; font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:26px; line-height:1.45; margin:0" class="vz-t">
+          <li>El módulo no contempla leyes y regulaciones sindicales.</li>
+          <li>Las regulaciones locales deben ser contempladas con carga mental de quien planifica.</li>
+        </ul></div>
+<div class="vz-block"><h3>¿Qué buscamos?</h3><ul style="flex:0 0 auto; font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:26px; line-height:1.45; margin:0" class="vz-t">
+          <li>Emisión de alertas de conflicto por exceso de jornada,&nbsp;días consecutivos de trabajo, e incumplimiento de horas de descanso.</li>
+          <li>Estos conflictos regulatorios podrán ser configurados como bloqueantes o advertencia.&nbsp;</li>
+          <li>Se prioriza BR, MEX, y AR por oportunidad de negocio.</li>
+        </ul></div>
+</div>
+<div class="laptop">
+<div class="lt-screen"><div class="lt-ui"><span class="xicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></span><p>[UI del prototipo]</p></div></div>
+<div class="lt-base"><div class="lt-notch"></div></div>
+</div>
+</div>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>06</p></div>
+</section>
+
+<section id="asignacion">
+<div class="vz">
+<div class="vz-text">
+<p class="eyebrow">Visión a un año</p>
+<h2>Asignación automática de turnos</h2>
+<div class="vz-block"><h3>¿Qué buscamos?</h3><ul class="vz-t" style="flex:0 0 auto;font-family:'Plus Jakarta Sans', Arial, sans-serif;font-size:26px;line-height:1.45;margin:0;transform:translate(0, 24px)">
+          <li>Facilitar la experiencia de quien planifica turnos, generando un borrador sin conflictos de una planificación semanal.&nbsp;</li>
+          <li>El plan se genera a partir de: cobertura requerida, time-off, historial, disponibilidad y regularidad.</li>
+          <li>El módulo explica cada decisión y deja la publicación en manos del encargado.&nbsp;</li>
+        </ul></div>
+</div>
+<div class="laptop">
+<div class="lt-screen"><div class="lt-ui"><span class="xicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></span><p>[UI del prototipo]</p></div></div>
+<div class="lt-base"><div class="lt-notch"></div></div>
+</div>
+</div>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>07</p></div>
+</section>
+
+<section id="parte2" style="justify-content:center">
+<div class="cover-band"></div>
+<h1>Asignación automática<br>de turnos</h1>
+<div class="cover-rule"></div>
+<p class="lead" style="width:1300px">Caso de uso, enfoque, priorización y métricas</p>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>08</p></div>
+<img class="cover-logo" src="img/e610b30f198660f12704914fbd351731.png" alt="Logo de Humand" id="25845069" style="position:absolute;width:320px;height:80px;box-sizing:border-box;top:255px;left:128px">
+</section>
+
+<section id="problema">
+<p class="eyebrow">Caso de uso</p>
+<h2>Problema, solución e impacto</h2>
+<div class="psi">
+<div class="psi-col"><p class="psi-n">01</p><h3>Problema</h3><p class="t">Quien planifica turnos en una sede con operación continua arma cada semana la grilla a mano.</p><p class="t">Para hacerlo cruza en una planilla o de memoria la dotación que necesita, las ausencias, la disponibilidad de cada persona y las reglas laborales del país.</p></div>
+<div class="psi-col"><p class="psi-n">02</p><h3>Solución</h3><p class="t">Con el botón Programar, Humand genera un borrador semanal de turnos a partir de la vista de cobertura de la sede, las licencias aprobadas, las regulaciones laborales y el historial de cada persona.</p><p class="t">El encargado revisa la propuesta, ve el motivo de cada asignación, ajusta lo que necesite y publica con el flujo actual.</p></div>
+<div class="psi-col"><p class="psi-n">03</p><h3>Impacto</h3><p class="t">El encargado dedica menos tiempo a planificar y publica una grilla que cumple la cobertura y la normativa vigente.</p><p class="t">La empresa reduce las horas extra y los incumplimientos, y cada colaborador recibe turnos más estables y previsibles.</p></div>
+</div>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>09</p></div>
+</section>
+
+<section id="prototipo">
+<div class="vz">
+<div class="vz-text">
+<p class="eyebrow">Solución</p>
+<h2>Prototipo</h2>
+<ol class="steps">
+<li>El encargado elige la sede y aplica la vista de cobertura de la semana, por ejemplo Demanda normal o Alta demanda.</li>
+<li>Con Programar, el motor genera un borrador sin conflictos y avisa qué turnos no puede cubrir por falta de personal.</li>
+<li>Cada turno sugerido se ve con línea de puntos y muestra el motivo de la elección.</li>
+<li>El encargado ajusta el borrador y lo publica. Las regulaciones y el impacto de cada criterio se configuran en el Admin.</li>
+</ol>
+</div>
+<div class="laptop">
+<div class="lt-screen"><div class="lt-ui"><span class="xicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></span><p>[Video del prototipo]</p></div></div>
+<div class="lt-base"><div class="lt-notch"></div></div>
+<div class="linkbox" style="align-self:center;margin-top:32px"><span class="xicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6"/><path d="M11 6l.5-.5a5 5 0 0 1 7 7l-.5.5"/><path d="M13 18l-.5.5a5 5 0 0 1-7-7l.5-.5"/></svg></span><p>Prototipo navegable en Vercel: <b>[pegar link de Vercel]</b></p></div>
+</div>
+</div>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>10</p></div>
+</section>
+
+<section id="criterios">
+<p class="eyebrow">Enfoque</p>
+<h2 style="margin-bottom:20px">Cómo decide el motor</h2>
+<p class="lead" style="width:1500px">El motor completa primero los turnos más difíciles de cubrir y, para cada uno, elige a la persona habilitada con mejor puntaje.</p>
+<iframe class="embed" style="position:absolute;left:128px;top:392px;width:1664px;height:520px;border:0" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent}
+body{font-family:-apple-system,&quot;Segoe UI&quot;,Roboto,Helvetica,Arial,sans-serif;color:#1E2B6B}
+.w{width:1664px;height:520px;background:#fff;border:2px solid #D3DCF5;border-radius:20px;padding:22px 28px;display:flex;flex-direction:column;gap:18px}
+.st{display:flex;gap:12px}
+.st div{flex:1;display:flex;align-items:center;gap:12px;padding:9px 16px;border-radius:12px;background:#EEF2FC;color:#4B5372;font-size:24px;font-weight:700;transition:background .4s,color .4s}
+.st b{width:34px;height:34px;border-radius:50%;background:#D3DCF5;color:#1E2B6B;display:grid;place-items:center;font-size:22px;flex:none;transition:background .4s,color .4s}
+.st div.on{background:#1E2B6B;color:#fff}
+.st div.on b{background:#5B83E9;color:#fff}
+.st div.ok{color:#1E2B6B}
+.st div.ok b{background:#3D5FD6;color:#fff}
+.m{display:grid;grid-template-columns:500px 1fr;gap:32px;flex:1}
+.col{display:flex;flex-direction:column;gap:9px}
+.lb{font-size:24px;font-weight:800;color:#3D5FD6;height:32px}
+.h{border:2px solid #D3DCF5;border-radius:12px;padding:6px 14px;font-size:24px;display:flex;justify-content:space-between;gap:10px;opacity:.5;transition:all .4s}
+.h span{color:#4B5372;white-space:nowrap}
+.h.on{opacity:1;border-color:#3D5FD6;box-shadow:0 0 0 2px #3D5FD6;background:#F8F9FD}
+.msg{margin-top:8px;background:#EEF2FC;border-radius:12px;padding:14px 16px;font-size:24px;line-height:1.35;color:#1E2B6B;flex:1;transition:opacity .3s}
+.r{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:16px;height:44px;padding:0 14px;border-radius:10px;font-size:24px;transition:all .4s}
+.r .n{font-weight:700;white-space:nowrap}
+.r.x{opacity:.5}
+.r.x .n{text-decoration:line-through}
+.r.win{background:#E6ECFC;box-shadow:inset 0 0 0 2px #3D5FD6}
+.z{position:relative;height:36px;display:flex;align-items:center}
+.why{position:absolute;left:0;top:0;height:36px;display:flex;align-items:center;font-size:24px;color:#9A2E0E;background:#FCE9E1;border-radius:8px;padding:0 12px;opacity:0;transition:opacity .4s;white-space:nowrap}
+.r.x .why{opacity:1}
+.bar{display:flex;height:28px;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;transition:width .9s ease}
+.i1{background:#1E2B6B}.i2{background:#3D5FD6}.i3{background:#9DB3F2}
+.pt{margin-left:14px;font-weight:800;opacity:0;transition:opacity .4s;white-space:nowrap}
+.r.sc .pt{opacity:1}
+.tag{margin-left:12px;font-size:22px;font-weight:800;color:#fff;background:#3D5FD6;border-radius:999px;padding:2px 12px;opacity:0;transition:opacity .4s}
+.r.win .tag{opacity:1}
+.leg{display:flex;gap:20px;font-size:24px;color:#4B5372;align-items:center;height:32px}
+.leg i{width:18px;height:18px;border-radius:4px;display:inline-block;margin-right:8px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;w&quot;&gt;
+  &lt;div class=&quot;st&quot; id=&quot;st&quot;&gt;
+    &lt;div&gt;&lt;b&gt;1&lt;/b&gt;Huecos de cobertura&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;2&lt;/b&gt;Restricciones&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;3&lt;/b&gt;Puntaje&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;4&lt;/b&gt;Asignación&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;m&quot;&gt;
+    &lt;div class=&quot;col&quot;&gt;
+      &lt;p class=&quot;lb&quot;&gt;Huecos por cubrir&lt;/p&gt;
+      &lt;div class=&quot;h&quot; id=&quot;h0&quot;&gt;Sáb 5 · Cierre · Vendedor&lt;span&gt;3 habilitados&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;h&quot;&gt;Dom 6 · Apertura · Encargado&lt;span&gt;4 habilitados&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;h&quot;&gt;Lun 30 · Apertura · Cajero&lt;span&gt;5 habilitados&lt;/span&gt;&lt;/div&gt;
+      &lt;p class=&quot;msg&quot; id=&quot;msg&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;col&quot;&gt;
+      &lt;div class=&quot;lb&quot; id=&quot;lb&quot;&gt;Candidatos con el rol Vendedor en Recoleta&lt;/div&gt;
+      &lt;div id=&quot;rows&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+var C=[[&quot;Bruno Vega&quot;,&quot;Llegaría a 56 h y el tope es 48 h&quot;],[&quot;Diego Sosa&quot;,&quot;Ya tiene un turno ese día&quot;],[&quot;Florencia Ruiz&quot;,0,[3,2,1]],[&quot;Julieta Navarro&quot;,&quot;Tiene vacaciones aprobadas&quot;],[&quot;Lucía Romero&quot;,0,[0.75,1,1]],[&quot;Mateo Álvarez&quot;,0,[1.5,0.5,0]]];
+var rows=document.getElementById(&quot;rows&quot;),st=document.getElementById(&quot;st&quot;).children,msg=document.getElementById(&quot;msg&quot;),lb=document.getElementById(&quot;lb&quot;),h0=document.getElementById(&quot;h0&quot;);
+rows.innerHTML=C.map(function(c,i){return &#x27;&lt;div class=&quot;r&quot; id=&quot;r&#x27;+i+&#x27;&quot;&gt;&lt;span class=&quot;n&quot;&gt;&#x27;+c[0]+&#x27;&lt;/span&gt;&lt;div class=&quot;z&quot;&gt;&#x27;+(c[1]?&#x27;&lt;span class=&quot;why&quot;&gt;&#x27;+c[1]+&#x27;&lt;/span&gt;&#x27;:&#x27;&lt;div class=&quot;bar&quot;&gt;&lt;i class=&quot;i1&quot;&gt;&lt;/i&gt;&lt;i class=&quot;i2&quot;&gt;&lt;/i&gt;&lt;i class=&quot;i3&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;span class=&quot;pt&quot;&gt;&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;Asignada&lt;/span&gt;&#x27;)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;}).join(&quot;&quot;);
+var LB=[&quot;Candidatos con el rol Vendedor en Recoleta&quot;,&quot;Se descarta a quien no puede tomar el turno&quot;,&#x27;&lt;span class=&quot;leg&quot;&gt;&lt;span&gt;&lt;i class=&quot;i1&quot;&gt;&lt;/i&gt;Historial ×3&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;i2&quot;&gt;&lt;/i&gt;Regularidad ×2&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;i3&quot;&gt;&lt;/i&gt;Equidad ×1&lt;/span&gt;&lt;/span&gt;&#x27;,&quot;Se asigna a quien tiene el mejor puntaje&quot;];
+var MSG=[&quot;El motor arma los huecos que pide la vista de cobertura y empieza por el que tiene menos personas habilitadas.&quot;,&quot;Descarta a quien no tiene el rol, está de licencia o incumpliría una regulación. Por eso el borrador sale sin conflictos.&quot;,&quot;Ordena al resto con los criterios de elección. El impacto de cada uno se configura en el Admin.&quot;,&quot;Se asigna a Florencia Ruiz: hizo el cierre los sábados en 4 de 4 semanas y mantiene el mismo turno en su semana.&quot;];
+var T=[];
+function at(ms,f){T.push(setTimeout(f,ms));}
+function fase(k){for(var i=0;i&lt;4;i++){st[i].className=i&lt;k?&quot;ok&quot;:(i===k?&quot;on&quot;:&quot;&quot;);}lb.innerHTML=LB[k];msg.style.opacity=0;setTimeout(function(){msg.textContent=MSG[k];msg.style.opacity=1;},250);}
+function reset(){T.forEach(clearTimeout);T=[];h0.className=&quot;h&quot;;C.forEach(function(c,i){var r=document.getElementById(&quot;r&quot;+i);r.className=&quot;r&quot;;var b=r.querySelectorAll(&quot;.bar i&quot;);for(var j=0;j&lt;b.length;j++)b[j].style.width=&quot;0&quot;;var p=r.querySelector(&quot;.pt&quot;);if(p)p.textContent=&quot;&quot;;});}
+function ciclo(){
+  reset();fase(0);
+  at(900,function(){h0.className=&quot;h on&quot;;});
+  at(3600,function(){fase(1);});
+  [0,1,3].forEach(function(i,n){at(4400+n*700,function(){document.getElementById(&quot;r&quot;+i).className=&quot;r x&quot;;});});
+  at(7600,function(){fase(2);});
+  C.forEach(function(c,i){if(c[2])at(8200,function(){var r=document.getElementById(&quot;r&quot;+i),b=r.querySelectorAll(&quot;.bar i&quot;);for(var j=0;j&lt;3;j++)b[j].style.width=(c[2][j]*95)+&quot;px&quot;;r.className=&quot;r sc&quot;;r.querySelector(&quot;.pt&quot;).textContent=(c[2][0]+c[2][1]+c[2][2]).toFixed(1).replace(&quot;.&quot;,&quot;,&quot;)+&quot; pts&quot;;});});
+  at(11800,function(){fase(3);document.getElementById(&quot;r2&quot;).className=&quot;r sc win&quot;;});
+  at(17500,ciclo);
+}
+ciclo();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>11</p></div>
+
+</section>
+
+<section id="reglas">
+<p class="eyebrow">Enfoque</p>
+<h2 style="margin-bottom:28px">Motor de reglas</h2>
+<div class="mr-wrap">
+<div class="mr">
+<div class="mr-head"><p>En alcance (MVP)</p><p>Ponderación</p></div>
+<div class="mr-row mr-sub"><p>Restricciones</p></div>
+<div class="mr-row"><p>Cobertura requerida por turno, rol y sede, con vistas por estacionalidad</p><p class="pill p-fija">SIEMPRE</p></div>
+<div class="mr-row"><p>Time off: licencias, vacaciones y ausencias</p><p class="pill p-fija">SIEMPRE</p></div>
+<div class="mr-row"><p>Regulación laboral por país, dentro de la ley</p><p class="pill p-fija">SIEMPRE</p></div>
+<div class="mr-row mr-sub"><p>Criterios de elección</p></div>
+<div class="mr-row"><p>Historial y costumbres propias de la industria</p><p class="pill p-alto">ALTO</p></div>
+<div class="mr-row"><p>Regularidad para el colaborador</p><p class="pill p-medio">MEDIO</p></div>
+<div class="mr-row"><p>Reparto equitativo de fines de semana</p><p class="pill p-bajo">BAJO</p></div>
+</div>
+<div class="mr mr-out">
+<div class="mr-head"><p>Fuera de alcance</p><p>Ponderación</p></div>
+<div class="mr-row"><p>Disponibilidad declarada por el colaborador</p><p class="pill p-medio">MEDIO</p></div>
+<div class="mr-row"><p>Demanda según ventas o tráfico (POS)</p><p class="pill p-alto">ALTO</p></div>
+<div class="mr-row"><p>Competencias y certificaciones</p><p class="pill p-alto">ALTO</p></div>
+<div class="mr-row"><p>Costo por hora y horas extra</p><p class="pill p-medio">MEDIO</p></div>
+<div class="mr-row"><p>Preferencias de turno del colaborador</p><p class="pill p-medio">MEDIO</p></div>
+<div class="mr-row"><p>Experiencia en sede (colaborador)</p><p class="pill p-medio">MEDIO</p></div>
+<div class="mr-row"><p>Cercanía a la sede (colaborador)</p><p class="pill p-medio">MEDIO</p></div>
+<div class="mr-row"><p>Reparto equitativo de turnos noche</p><p class="pill p-bajo">BAJO</p></div>
+</div>
+</div>
+<p class="note">Las restricciones nunca se incumplen, por eso el borrador sale sin conflictos. Los criterios ordenan a los candidatos y su impacto (Alto, Medio, Bajo u OFF) se configura en el Admin. La disponibilidad quedó fuera del MVP porque la capacidad semanal de cada persona ya limita su carga.</p>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>12</p></div>
+</section>
+
+<section id="priorizacion">
+<p class="eyebrow">Priorización</p>
+<h2>Priorización</h2>
+<div class="ph ph-mvp" style="left:128px;width:539px"><p>MVP</p></div>
+<p class="ini ini-mvp" style="left:128px;top:352px;width:539px;height:80px">Carga de roles laborales</p>
+<p class="ini ini-mvp" style="left:128px;top:448px;width:539px;height:80px">Vistas de cobertura por sede y estacionalidad</p>
+<p class="ini ini-mvp" style="left:128px;top:544px;width:539px;height:80px">Reglas laborales de BR, MEX y AR</p>
+<p class="ini ini-mvp" style="left:128px;top:640px;width:539px;height:80px">Botón Programar: borrador semanal sin conflictos y con motivos</p>
+<p class="ini ini-mvp" style="left:128px;top:736px;width:539px;height:80px">Revisión y publicación con el flujo actual</p>
+<p class="ini ini-mvp" style="left:128px;top:832px;width:539px;height:80px">Regulaciones e impacto de criterios configurables en el Admin</p>
+<div class="ph" style="left:691px;width:539px"><p>Próximo paso</p></div>
+<p class="ini" style="left:691px;top:352px;width:539px;height:80px">Disponibilidad del colaborador</p>
+<p class="ini" style="left:691px;top:448px;width:539px;height:80px">Excepciones de cobertura por día o evento</p>
+<p class="ini" style="left:691px;top:544px;width:539px;height:80px">Medición de ediciones y tiempo hasta publicar</p>
+<p class="ini" style="left:691px;top:640px;width:539px;height:80px">API de cobertura y de borradores</p>
+<p class="ini" style="left:691px;top:736px;width:539px;height:80px">Reparto equitativo de turnos noche</p>
+<div class="ph" style="left:1253px;width:539px"><p>Evolución</p></div>
+<p class="ini" style="left:1253px;top:352px;width:539px;height:80px">Competencias y certificaciones</p>
+<p class="ini" style="left:1253px;top:448px;width:539px;height:80px">Cálculo de costos y horas extra</p>
+<p class="ini" style="left:1253px;top:544px;width:539px;height:80px">Intercambio de turnos</p>
+<p class="ini" style="left:1253px;top:640px;width:539px;height:80px">Demanda según ventas (POS)</p>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>13</p></div>
+</section>
+
+<section id="metricas">
+<p class="eyebrow">Métricas</p>
+<h2 style="margin-bottom:28px">¿Cómo medimos el impacto?</h2>
+<p class="mg">Eficacia y eficiencia</p>
+<div class="cards c3"><div class="card"><h3>Ediciones antes de publicar</h3><p class="t">Medimos cuántas asignaciones modifica el encargado sobre el borrador. Menos ediciones indican que la propuesta se ajusta a lo esperado.</p></div><div class="card"><h3>Tiempo hasta publicar</h3><p class="t">Medimos el tiempo que transcurre entre que se genera el borrador y se publica, y esperamos que sea menor que en la planificación manual.</p></div><div class="card"><h3>Horas extra</h3><p class="t">Medimos las horas extra pagadas por sede. Una mala planificación se refleja en las horas extra que la empresa termina pagando.</p></div></div>
+<p class="mg" style="margin-top:36px">health metrics</p>
+<div class="cards c3"><div class="card"><h3>Retención del personal</h3><p class="t">Retención de colaboradores de cada empresa para confirmar que la automatización no la deteriora.</p></div><div class="card"><h3>Satisfacción</h3><p class="t">Medimos con una encuesta breve el porcentaje de empleadores y colaboradores satisfechos con los turnos definidos.</p></div></div>
+<div class="foot"><img src="img/e610b30f198660f12704914fbd351731.png" alt="Humand"><p>14</p></div>
+</section>
+
+</div></div>
+<div class="bar">
+  <button id="prev" aria-label="Diapositiva anterior">&#8592;</button>
+  <span class="n" id="n"></span>
+  <button id="next" aria-label="Diapositiva siguiente">&#8594;</button>
+  <button id="full">Pantalla completa</button>
+</div>
+<script>
+var S=document.querySelectorAll('#deck > section'),i=0,deck=document.getElementById('deck');
+function ajustar(){var w=window.innerWidth-24,h=window.innerHeight-56-24,k=Math.min(w/1920,h/1080);deck.style.transform='scale('+k+')';}
+function ir(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle('on',j===i);});S[i].querySelectorAll('iframe.embed').forEach(function(f){f.srcdoc=f.srcdoc;});document.getElementById('n').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=function(){ir(i-1);};
+document.getElementById('next').onclick=function(){ir(i+1);};
+document.getElementById('full').onclick=function(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
+document.addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){e.preventDefault();ir(i+1);}if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();ir(i-1);}if(e.key==='f'||e.key==='F')document.getElementById('full').click();});
+window.addEventListener('resize',ajustar);ajustar();ir((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>
