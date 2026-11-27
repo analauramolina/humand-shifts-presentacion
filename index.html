@@ -14,6 +14,9 @@ html,body{margin:0;height:100%;background:#151B3D;overflow:hidden;font-family:'P
 :where(.deck img){display:block}
 .deck x-icon{display:inline-block;flex:none}
 .deck x-icon svg{width:100%;height:100%;display:block}
+/* Ajustes por diferencias de medición de texto entre el navegador y el editor de Slides */
+#benchmark .bt-row{padding-top:8px!important;padding-bottom:8px!important}
+#roadmap #3c22e284{padding-right:44px}
 /* Subtítulos de una línea con posición absoluta: el navegador puede medir el texto un poco más ancho que el editor */
 .deck section > p[id][style*="position:absolute"][style*="font-size:56px"]{white-space:nowrap}
 .bar{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;color:#E6ECFC;font-size:15px}
@@ -541,7 +544,20 @@ ciclo();
 <script>
 var S=document.querySelectorAll('#deck > section'),i=0,deck=document.getElementById('deck');
 function ajustar(){var w=window.innerWidth-24,h=window.innerHeight-56-24,k=Math.min(w/1920,h/1080);deck.style.transform='scale('+k+')';}
-function ir(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle('on',j===i);});S[i].querySelectorAll('iframe.embed').forEach(function(f){f.srcdoc=f.srcdoc;});document.querySelectorAll('#deck video').forEach(function(v){if(!S[i].contains(v))v.pause();});document.getElementById('n').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+/* Las capturas y el video se calzan exactamente sobre la pantalla de la notebook (sin bordes blancos) */
+function alinear(sec){
+  if(sec.dataset.al) return;
+  var ui=sec.querySelector('.lt-ui'), lap=sec.querySelector('.laptop'); if(!ui||!lap) return;
+  var u=ui.getBoundingClientRect(), media=[].slice.call(sec.querySelectorAll(':scope > img, :scope > video')).filter(function(e){var r=e.getBoundingClientRect();return Math.abs(r.width-u.width)<u.width*0.15&&Math.abs(r.height-u.height)<u.height*0.15;})[0];
+  if(!media) return;
+  sec.dataset.al='1';
+  var k=sec.getBoundingClientRect().width/1920, r=media.getBoundingClientRect();
+  lap.style.transform='translate('+((r.left-u.left)/k)+'px,'+((r.top-u.top)/k)+'px)';
+  u=ui.getBoundingClientRect();
+  media.style.left=((u.left-sec.getBoundingClientRect().left)/k)+'px'; media.style.top=((u.top-sec.getBoundingClientRect().top)/k)+'px';
+  media.style.width=(u.width/k)+'px'; media.style.height=(u.height/k)+'px'; media.style.transform='none'; media.style.objectFit='cover'; media.style.borderRadius='6px';
+}
+function ir(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle('on',j===i);});S[i].querySelectorAll('iframe.embed').forEach(function(f){f.srcdoc=f.srcdoc;});document.querySelectorAll('#deck video').forEach(function(v){if(!S[i].contains(v))v.pause();});document.getElementById('n').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));var sec=S[i];(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(function(){alinear(sec);});});}
 document.getElementById('prev').onclick=function(){ir(i-1);};
 document.getElementById('next').onclick=function(){ir(i+1);};
 document.getElementById('full').onclick=function(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
